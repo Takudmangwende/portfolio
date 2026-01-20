@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takudzwa Mangwende | Portfolio Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --module-bg: #11141b;
+            --border: #1f2937;
+            --accent: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease-in-out; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 12-Column Grid System */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 16px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Module Base Styling */
+        .module {
+            background: var(--module-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Title Styling */
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Module Specific Spans */
+        .header-mod { grid-column: span 8; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; }
+        .contact-mod { grid-column: span 4; grid-row: span 2; }
+        .exp-mod { grid-column: span 7; grid-row: span 4; }
+        .skills-mod { grid-column: span 5; grid-row: span 2; }
+        .edu-mod { grid-column: span 5; grid-row: span 2; }
+        .summary-mod { grid-column: span 12; }
+
+        h1 { font-size: 3.5rem; margin: 0; font-weight: 800; letter-spacing: -2px; }
+        .role-tag { font-size: 1.2rem; color: var(--text-muted); font-weight: 300; }
+
+        .job-item { margin-bottom: 24px; border-left: 2px solid var(--border); padding-left: 16px; }
+        .job-item:hover { border-left-color: var(--accent); }
+        .job-title { font-weight: 600; font-size: 1.1rem; }
+        .job-company { font-size: 0.85rem; color: var(--accent); margin-bottom: 4px; }
+        .job-date { font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono'; }
+
+        .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            background: #1e293b;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        a { color: inherit; text-decoration: none; display: block; margin-top: 10px; font-size: 0.9rem; }
+        a:hover { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: repeat(1, 1fr); }
+            .header-mod, .contact-mod, .exp-mod, .skills-mod, .edu-mod, .summary-mod { grid-column: span 1; grid-row: auto; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-grid">
+    
+    <div class="module header-mod">
+        <span class="label">System Identity</span>
+        <h1>Takudzwa Mangwende</h1>
+        <div class="role-tag">WFM Real-Time Analyst & IT Professional</div>
+    </div>
+
+    <div class="module contact-mod">
+        <span class="label">Comms Link</span>
+        <a href="mailto:takudmangwende@gmail.com">E: takudmangwende@gmail.com</a>
+        <a href="tel:+60104289471">T: +60 10 428 9471</a>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 20px;">
+            LOC: Petaling Jaya, Malaysia
+        </p>
+    </div>
+
+    <div class="module summary-mod">
+        <span class="label">Executive Summary</span>
+        <p style="font-size: 1.1rem; line-height: 1.6; margin: 0;">
+            Responsible and detail-oriented professional with 1+ years in Content Moderation and Trust & Safety. Expert in risk mitigation and operational efficiency using analytical problem-solving and IT systems.
+        </p>
+    </div>
+
+    <div class="module exp-mod">
+        <span class="label">Mission History</span>
+        
+        <div class="job-item">
+            <div class="job-company">Concentrix SCGS (M) Sdn Bhd</div>
+            <div class="job-title">WFM Real-Time Analyst (RTA)</div>
+            <div class="job-date">03/24 - PRESENT</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Real-time call volume monitoring, AHT/Productivity reporting, and trend analysis for operational optimization.</p>
+        </div>
+
+        <div class="job-item">
+            <div class="job-company">Concentrix SCGS (M) Sdn Bhd</div>
+            <div class="job-title">Customer Service Advisor</div>
+            <div class="job-date">08/22 - PRESENT</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Content classification and risk management within highly sensitive digital environments.</p>
+        </div>
+
+        <div class="job-item">
+            <div class="job-company">Agritrade Leaf Tobacco</div>
+            <div class="job-title">IT Supervisor</div>
+            <div class="job-date">02/22 - 05/22</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">ICT Infrastructure management, team leadership, and End-of-Day reporting.</p>
+        </div>
+    </div>
+
+    <div class="module skills-mod">
+        <span class="label">Technical Stack</span>
+        <div class="skill-list">
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C# / VB.net</span>
+            <span class="skill-tag">Looker Studio</span>
+            <span class="skill-tag">Google Apps</span>
+        </div>
+    </div>
+
+    <div class="module edu-mod">
+        <span class="label">Academic Background</span>
+        <div class="job-title">BSc Information Technology (2:1)</div>
+        <div class="job-company">Chinhoyi University of Technology</div>
+        <div class="job-date">2017 - 2021</div>
+    </div>
+
+</div>
+
+</body>
+</html>
